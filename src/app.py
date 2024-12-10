@@ -48,7 +48,8 @@ def prepare_rag_agent():
     )
     try:
         vector_db = Chroma(collection_name='mac-rag-db', 
-                           persist_directory='/data/mac_copilot_mac_knowledge/mac-rag-db', 
+                           persist_directory='/home/mac/zengyi/mac-rag/data/mac-rag-db',
+                           # persist_directory='/data/mac_copilot_mac_knowledge/mac-rag-db', 
                            embedding_function=embedding
                            )
         print("Collection successfully retrieved.")
@@ -82,7 +83,7 @@ def create_agent(vector_db):
     retrieved_context_store = {"context": None}
     def retrieve_context(inputs):
         query = inputs['input']
-        retrieved_docs, scores = zip(*vector_db.similarity_search_with_score(query))
+        retrieved_docs, scores = zip(*vector_db.similarity_search_with_score(query, k=20))
         
         context_items = []
         idx = 1
@@ -203,7 +204,7 @@ if __name__ == "__main__":
     app.launch(
         server_name="0.0.0.0",
         server_port=7860,
-        share=False
+        share=True,
     )
 
 # %%
